@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌸 Kisi-Kisi 🌸</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Quicksand', sans-serif;
+  color: #4a3f5c;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 10% 20%, #ffe0f0 0%, transparent 40%),
+    radial-gradient(circle at 90% 30%, #d8e8ff 0%, transparent 40%),
+    radial-gradient(circle at 50% 90%, #d9ffe6 0%, transparent 40%),
+    #fafaff;
+  overflow: hidden; /* Mencegah scroll saat di menu/live photo */
+}
+
+/* ================= TYPOGRAPHY ================= */
+h1, h2, h3 { font-weight: 700; }
+.text-gradient {
+  background: linear-gradient(135deg, #a06cd5, #ff8fab);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ================= SCREENS ================= */
+.screen {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+  opacity: 0;
+  visibility: hidden;
+  z-index: 10;
+}
+
+.screen.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ================= 1. LOADING SCREEN ================= */
+#loading-screen {
+  background: linear-gradient(135deg, #ffb3c6 0%, #ffc2d1 50%, #ffe0e6 100%);
+  z-index: 100;
+}
+
+.heart-loader {
+  width: 50px;
+  height: 50px;
+  background: #ff6b81;
+  position: relative;
+  transform: rotate(45deg);
+  animation: heartbeat 0.8s infinite alternate;
+  margin-bottom: 25px;
+  box-shadow: 0 0 20px rgba(255, 107, 129, 0.6);
+}
+
+.heart-loader::before, .heart-loader::after {
+  content: "";
+  width: 50px;
+  height: 50px;
+  background: #ff6b81;
+  border-radius: 50%;
+  position: absolute;
+}
+
+.heart-loader::before { top: -25px; left: 0; }
+.heart-loader::after { top: 0; left: -25px; }
+
+@keyframes heartbeat {
+  0% { transform: rotate(45deg) scale(0.8); }
+  100% { transform: rotate(45deg) scale(1.1); }
+}
+
+#loading-screen p {
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.3rem;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 4px rgba(255, 107, 129, 0.4);
+  animation: pulseText 1.5s infinite;
+}
+
+@keyframes pulseText {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+/* ================= 2. MENU SCREEN ================= */
+#menu-screen {
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(10px);
+}
+
+.menu-title {
+  font-size: clamp(2.2rem, 6vw, 3.2rem);
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.menu-subtitle {
+  color: #8a7b99;
+  margin-bottom: 40px;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.menu-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  max-width: 350px;
+}
+
+.btn-menu {
+  background: white;
+  border: 3px solid #ffb3c6;
+  padding: 22px;
+  border-radius: 30px;
+  font-family: inherit;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #ff6b81;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(255, 107, 129, 0.15);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.btn-menu:hover {
+  transform: translateY(-5px) scale(1.03);
+  background: linear-gradient(135deg, #ff8fab, #ff6b81);
+  color: white;
+  border-color: #ff6b81;
+  box-shadow: 0 15px 30px rgba(255, 107, 129, 0.3);
+}
+
+/* ================= 3. LIVE PHOTO SCREEN ================= */
+#live-photo-screen {
+  background: #000;
+  z-index: 50;
+}
+
+.live-photo-container {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+/* GANTI LINK DI BAWAH INI DENGAN FOTO KAMU */
+.live-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Memenuhi layar tanpa gepeng */
+  animation: breatheEffect 4s ease-in-out infinite alternate;
+}
+
+@keyframes breatheEffect {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.08); } /* Efek zoom halus seperti bernapas/live */
+}
+
+/* ================= 4. CONTENT SCREEN ================= */
+#content-screen {
+  background: #fafaff;
+  overflow-y: auto; /* Mengizinkan scroll di halaman materi */
+  display: block;
+  padding: 20px;
+  z-index: 20;
+}
+
+.content-wrapper {
+  max-width: 850px;
+  margin: 0 auto;
+  padding-top: 70px;
+  padding-bottom: 60px;
+}
+
+.back-btn {
+  position: fixed;
+  top: 20px; left: 20px;
+  background: white;
+  border: 2px solid #ffb3c6;
+  padding: 12px 24px;
+  border-radius: 50px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #ff6b81;
+  cursor: pointer;
+  z-index: 100;
+  box-shadow: 0 6px 15px rgba(255, 107, 129, 0.2);
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.back-btn:hover {
+  background: linear-gradient(135deg, #ff8fab, #ff6b81);
+  color: white;
+  transform: translateX(-3px);
+}
+
+.section-title {
+  color: #6b4c9a;
+  margin-bottom: 25px;
+  text-align: center;
+  font-size: 2rem;
+  text-shadow: 0 2px 4px rgba(160, 108, 213, 0.1);
+}
+
+/* ACCORDION (Materi) */
+details {
+  background: white;
+  margin-bottom: 18px;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(160, 108, 213, 0.08);
+  border: 2px solid #f0e6ff;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+details[open] {
+  border-color: #ffb3c6;
+  box-shadow: 0 12px 25px rgba(255, 107, 129, 0.15);
+}
+
+summary {
+  padding: 20px 25px;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #6b4c9a;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(to right, #ffffff, #fcfaff);
+  transition: 0.2s;
+}
+
+summary:hover {
+  background: #fff0f5;
+}
+
+summary::after {
+  content: '✨';
+  font-size: 1.2rem;
+  transition: transform 0.3s;
+}
+
+details[open] summary::after {
+  transform: rotate(90deg);
+}
+
+.content-body {
+  padding: 0 25px 25px 25px;
+  color: #5a4a6a;
+  line-height: 1.7;
+  font-size: 0.95rem;
+}
+
+.content-body ul, .content-body ol {
+  margin-left: 20px;
+  margin-top: 10px;
+}
+
+.content-body li {
+  margin-bottom: 12px;
+}
+
+.content-body strong {
+  color: #ff6b81;
+  font-weight: 700;
+}
+
+.content-body em {
+  color: #a06cd5;
+}
+
+/* Animasi masuk materi */
+.fade-in-up {
+  animation: fadeInUp 0.6s ease forwards;
+  opacity: 0;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  body { padding: 0; }
+  .content-wrapper { padding-top: 80px; }
+  summary { padding: 15px 20px; font-size: 0.95rem; }
+  .content-body { padding: 0 20px 20px 20px; font-size: 0.9rem; }
+  .menu-title { font-size: 2rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- 1. LOADING SCREEN -->
+<div id="loading-screen" class="screen active">
+  <div class="heart-loader"></div>
+  <p>Menyiapkan Kisi-Kisi ... ✨</p>
+</div>
+
+<!-- 2. MENU SCREEN -->
+<div id="menu-screen" class="screen">
+  <h1 class="menu-title text-gradient">🌸 Pilih Kisi-Kisi 🌸</h1>
+  <p class="menu-subtitle">Belajar jadi lebih manis & menyenangkan</p>
+  <div class="menu-buttons">
+    <button class="btn-menu" onclick="playLivePhoto('ips')">
+      📚 Kisi Kisi IPS
+    </button>
+    <button class="btn-menu" onclick="playLivePhoto('jawa')">
+      ✏️ Kisi Kisi Jawa
+    </button>
+  </div>
+</div>
+
+<!-- 3. LIVE PHOTO SCREEN -->
+<div id="live-photo-screen" class="screen">
+  <div class="live-photo-container">
+    <!-- ======================================================== -->
+    <!-- GANTI URL DI BAWAH INI DENGAN LINK FOTO YANG KAMU KIRIM -->
+    <!-- Contoh: src="foto-kamu.jpg" (jika satu folder dengan html) -->
+    <!-- ======================================================== -->
+    <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?q=80&w=1080&auto=format&fit=crop" alt="Live Photo" class="live-photo-img">
+  </div>
+</div>
+
+<!-- 4. CONTENT SCREEN -->
+<div id="content-screen" class="screen">
+  <button class="back-btn" onclick="backToMenu()">⬅ Kembali</button>
+
+  <!-- ================= KONTEN IPS ================= -->
+  <div id="ips-content" class="content-wrapper" style="display: none;">
+    <h2 class="section-title text-gradient">📚 Kisi-Kisi IPS</h2>
+    
+    <details class="fade-in-up" open>
+      <summary>A. Pilihan Ganda (1–20)</summary>
+      <div class="content-body">
+        <ol>
+          <li><strong>Perubahan sosial budaya</strong><br>• <em>Direncanakan:</em> sengaja dilakukan (program wajib belajar).<br>• <em>Tidak direncanakan:</em> terjadi tanpa rencana (bencana alam).</li>
+          <li><strong>Perubahan besar & kecil</strong><br>• <em>Besar:</em> berdampak luas (industrialisasi).<br>• <em>Kecil:</em> tidak terlalu memengaruhi (model rambut).</li>
+          <li><strong>Faktor internal:</strong> Pertambahan penduduk, penemuan baru, konflik, revolusi.</li>
+          <li><strong>Faktor penghambat:</strong> Sikap tertutup, tradisional, sulit menerima hal baru.</li>
+          <li><strong>Konsumerisme:</strong> Perilaku konsumsi barang/jasa berlebihan.</li>
+          <li><strong>Cultural lag:</strong> Ketertinggalan satu unsur kebudayaan dibanding unsur lainnya.</li>
+          <li><strong>Modernisasi pertanian:</strong> Penggunaan traktor, mesin panen, alat modern.</li>
+          <li><strong>Dampak positif globalisasi pendidikan:</strong> Akses informasi mudah, kelas daring.</li>
+          <li><strong>Upaya hadapi globalisasi budaya:</strong> Menyaring budaya asing, pertahankan budaya lokal.</li>
+          <li><strong>Kearifan lokal pertanian:</strong> Subak (Bali), Pranata Mangsa (Jawa), Terasering.</li>
+          <li><strong>Fungsi utama uang:</strong> Alat tukar mempermudah transaksi.</li>
+          <li><strong>Fungsi uang transaksi:</strong> Alat pembayaran (contoh: beli makanan).</li>
+          <li><strong>Lembaga penghimpun & penyalur dana:</strong> Bank.</li>
+          <li><strong>Manfaat lembaga keuangan:</strong> Simpan uang aman, transaksi mudah, pinjaman.</li>
+          <li><strong>Interaksi digital:</strong> WhatsApp, video call, komentar medsos.</li>
+          <li><strong>Perilaku digital tepat:</strong> Bahasa sopan, hormati privasi, anti hoaks, cek fakta.</li>
+          <li><strong>Ekonomi digital:</strong> Marketplace, QRIS, transportasi online.</li>
+          <li><strong>Kelola uang tepat:</strong> Anggaran, bedakan kebutuhan/keinginan, menabung.</li>
+          <li><strong>Kolaborasi literasi finansial:</strong> Edukasi keuangan bareng teman, guru, ortu.</li>
+          <li><strong>Kerja sama sekolah & ortu:</strong> Sekolah edukasi, ortu bimbing hemat di rumah.</li>
+        </ol>
+      </div>
+    </details>
+
+    <details class="fade-in-up">
+      <summary>B. Benar atau Salah (21–30)</summary>
+      <div class="content-body">
+        <ul>
+          <li><strong>21. Benar:</strong> Perubahan sosial mencakup pola hidup, nilai, norma, perilaku, unsur budaya.</li>
+          <li><strong>22. Benar:</strong> Perubahan regres = kemunduran/dampak negatif.</li>
+          <li><strong>23. Benar:</strong> Peperangan = faktor eksternal perubahan sosial.</li>
+          <li><strong>24. Benar:</strong> Hadapi globalisasi dengan menyaring budaya asing & pertahankan budaya sendiri.</li>
+          <li><strong>25. Benar:</strong> Kearifan lokal = nilai & pengetahuan warisan untuk jaga lingkungan.</li>
+          <li><strong>26. Benar:</strong> Uang = alat tukar, satuan hitung, penyimpan nilai.</li>
+          <li><strong>27. Benar:</strong> Lembaga keuangan menghimpun, mengelola, menyalurkan dana.</li>
+          <li><strong>28. Benar:</strong> Interaksi digital via perangkat & internet, interaksi nyata tatap muka.</li>
+          <li><strong>29. Benar:</strong> Ekonomi digital mempermudah jual beli, pembayaran via internet.</li>
+          <li><strong>30. Benar:</strong> Kolaborasi literasi finansial bantu tingkatkan skill kelola uang.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="fade-in-up">
+      <summary>C. Isian Pendek (31–40)</summary>
+      <div class="content-body">
+        <ol start="31">
+          <li><strong>Individualisme</strong></li>
+          <li><strong>Asimilasi</strong></li>
+          <li><strong>Cultural shock</strong> (gegar budaya)</li>
+          <li><strong>ASEAN</strong> (Association of Southeast Asian Nations)</li>
+          <li><strong>Kearifan lokal</strong></li>
+          <li><strong>Uang kartal</strong> (kertas & logam)</li>
+          <li><strong>Bank</strong></li>
+          <li><strong>E-commerce</strong> (perdagangan elektronik)</li>
+          <li><strong>Literasi finansial</strong></li>
+          <li><strong>Kolaborasi</strong></li>
+        </ol>
+      </div>
+    </details>
+
+    <details class="fade-in-up">
+      <summary>D. Essay (41–45)</summary>
+      <div class="content-body">
+        <p><strong>41. Mengapa sikap menutup diri menghambat perubahan sosial?</strong><br>
+        Karena masyarakat sulit menerima hal baru, cenderung mempertahankan kebiasaan lama, sulit berkembang, lambat menerima teknologi, dan tertinggal zaman.</p>
+        
+        <p><strong>42. 2 dampak negatif globalisasi pada lingkungan:</strong><br>
+        1. Pencemaran lingkungan (polusi udara, air, tanah) akibat industri & kendaraan.<br>
+        2. Kerusakan hutan akibat pembukaan lahan berlebihan (hilangnya habitat, bencana alam).</p>
+        
+        <p><strong>43. Tujuan ekologis tradisi Sasi (Maluku):</strong><br>
+        Menjaga kelestarian lingkungan & sumber daya alam dengan melarang pengambilan hasil alam dalam waktu tertentu agar bisa berkembang biak, ekosistem seimbang, dan sumber daya berkelanjutan.</p>
+        
+        <p><strong>44. Peran uang di masyarakat & contoh:</strong><br>
+        1. Alat tukar (beli makanan).<br>
+        2. Satuan hitung (harga buku Rp20.000).<br>
+        3. Alat pembayaran (bayar listrik/pajak).<br>
+        4. Penyimpan nilai (menabung di bank).</p>
+
+        <p><strong>45. Program kolaborasi literasi finansial remaja:</strong><br>
+        <strong>Gerakan Remaja Cerdas Finansial.</strong><br>
+        Tujuan: Tingkatkan pengetahuan kelola uang bijak.<br>
+        Kegiatan: Seminar keuangan, bedakan kebutuhan/keinginan, catat pengeluaran, gerakan menabung, kampanye hidup hemat.</p>
+      </div>
+    </details>
+
+    <details class="fade-in-up">
+      <summary>E. Istilah Penting</summary>
+      <div class="content-body">
+        <ul>
+          <li><strong>Konsumerisme:</strong> Perilaku konsumsi berlebihan.</li>
+          <li><strong>Cultural lag:</strong> Ketertinggalan budaya.</li>
+          <li><strong>Cultural shock:</strong> Gegar budaya.</li>
+          <li><strong>Asimilasi:</strong> Peleburan dua kebudayaan.</li>
+          <li><strong>Individualisme:</strong> Mementingkan diri sendiri.</li>
+          <li><strong>Regres:</strong> Perubahan menuju kemunduran.</li>
+          <li><strong>Modernisasi:</strong> Perubahan menuju kehidupan modern.</li>
+          <li><strong>Globalisasi:</strong> Proses mendunia.</li>
+          <li><strong>E-commerce:</strong> Jual beli via internet.</li>
+          <li><strong>Literasi finansial:</strong> Kemampuan mengelola keuangan.</li>
+          <li><strong>Sasi:</strong> Tradisi menjaga sumber daya alam.</li>
+          <li><strong>ASEAN:</strong> Organisasi negara-negara Asia Tenggara.</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+
+  <!-- ================= KONTEN JAWA ================= -->
+  <div id="jawa-content" class="content-wrapper" style="display: none;">
+    <h2 class="section-title text-gradient">✏️ Kisi-Kisi Bahasa Jawa</h2>
+    
+    <details class="fade-in-up" open>
+      <summary>A. Ramayana – Lakon Sang Kumbakarna (1-15)</summary>
+      <div class="content-body">
+        <ol>
+          <li><strong>Alasan Kumbakarna maju perang:</strong> Membela tanah airnya, Alengka, bukan membela perbuatan Rahwana yang salah.</li>
+          <li><strong>Mengapa Kumbakarna maju perang:</strong> Untuk membela negara dan rakyat Alengka dari serangan pasukan Rama.</li>
+          <li><strong>Makna ungkapan khusus:</strong> Disesuaikan dengan konteks kalimat dan peristiwa yang dibicarakan.</li>
+          <li><strong>Watak Kumbakarna:</strong> Pemberani, setia kepada negara, jujur, bijaksana, dan cinta tanah air.</li>
+          <li><strong>Kesaktian Kumbakarna:</strong> Tubuh besar, kekuatan luar biasa, serta ajian yang membuatnya tidur dalam waktu lama.</li>
+          <li><strong>Jenis tembang macapat:</strong> Maskumambang, Mijil, Sinom, Kinanthi, Asmaradana, Gambuh, Dhandhanggula, Durma, Pangkur, Megatruh, dan Pocung.</li>
+          <li><strong>Pengertian tembang macapat:</strong> Tembang atau puisi tradisional Jawa yang memiliki aturan tertentu.</li>
+          <li><strong>Paugeran tembang macapat:</strong><br>• Guru gatra: jumlah baris.<br>• Guru wilangan: jumlah suku kata tiap baris.<br>• Guru lagu: bunyi vokal akhir baris.</li>
+          <li><strong>Arti kata reh:</strong> Pranatan, cara, laku, atau tuntunan.</li>
+          <li><strong>Jumlah pupuh Serat Wulangreh:</strong> 13 pupuh. Pupuh Dhandhanggula yang dipelajari terdiri atas 8 pada (bait).</li>
+          <li><strong>Pengertian sandiwara:</strong> Seni pertunjukan cerita yang diperankan tokoh melalui dialog dan gerakan.</li>
+          <li><strong>Jenis penokohan:</strong><br>• Protagonis: tokoh baik.<br>• Antagonis: menentang protagonis.<br>• Tritagonis: penengah/pendukung.</li>
+          <li><strong>Cara tahu watak tokoh:</strong> Melalui dialog, tindakan, ucapan, dan perilakunya.</li>
+          <li><strong>Jenis latar sandiwara:</strong> Latar tempat, latar waktu, latar suasana.</li>
+          <li><strong>Pernyataan tidak sesuai dialog:</strong> Pernyataan yang bertentangan dengan isi percakapan.</li>
+        </ol>
+      </div>
+    </details>
+
+    <details class="fade-in-up">
+      <summary>B. Benar / Salah (21–28)</summary>
+      <div class="content-body">
+        <ul>
+          <li><strong>21. Benar:</strong> Kumbakarna maju perang membela tanah air Alengka.</li>
+          <li><strong>22. Benar:</strong> Kumbakarna gugur melawan pasukan Rama.</li>
+          <li><strong>23. Benar:</strong> Guru gatra = jumlah baris satu bait tembang macapat.</li>
+          <li><strong>24. Benar:</strong> Tembang macapat antara lain Sinom, Kinanthi, Dhandhanggula, Pangkur, Pocung.</li>
+          <li><strong>25. Benar:</strong> Watak Dhandhanggula luwes, menyenangkan, manis.</li>
+          <li><strong>26. Benar:</strong> Unsur sandiwara: tema, alur, tokoh, penokohan, latar, dialog, amanat.</li>
+          <li><strong>27. Benar:</strong> Unsur intrinsik membangun cerita dari dalam.</li>
+          <li><strong>28. Benar:</strong> Menulis naskah harus perhatikan tema, tokoh, alur, latar, dialog, bahasa.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="fade-in-up">
+      <summary>C. Isian Singkat (31–38)</summary>
+      <div class="content-body">
+        <ol start="31">
+          <li><strong>Tempat tinggal Kumbakarna:</strong> Kesatrian Panglebur Gangsa (versi pewayangan Jawa).</li>
+          <li><strong>Saudara kandung Kumbakarna:</strong> Rahwana, Dewi Sarpakenaka, Gunawan Wibisana.</li>
+          <li><strong>Nama ajian Kumbakarna:</strong> Aji Cirakalasupta (ajian tidur lama).</li>
+          <li><strong>Pengertian guru lagu:</strong> Bunyi vokal akhir setiap baris tembang.</li>
+          <li><strong>Pengarang Serat Wulangreh:</strong> Sri Susuhunan Pakubuwana IV.</li>
+          <li><strong>Isi Dhandhanggula:</strong> Piwulang/nasihat budi pekerti, tata krama, tuntunan hidup baik.</li>
+          <li><strong>Pengertian sandiwara:</strong> Seni pertunjukan cerita dimainkan tokoh lewat dialog & gerakan.</li>
+          <li><strong>Unsur intrinsik sandiwara:</strong> Tema, alur, tokoh, penokohan, latar, dialog, amanat.</li>
+        </ol>
+      </div>
+    </details>
+
+    <details class="fade-in-up">
+      <summary>D. Esai (41–44)</summary>
+      <div class="content-body">
+        <p><strong>41. Silsilah keluarga Kumbakarna:</strong><br>
+        • Ayah: Resi Wisrawa.<br>• Ibu: Dewi Sukesi.<br>• Saudara: Rahwana, Dewi Sarpakenaka, Gunawan Wibisana.<br>• Anak: Kumba dan Nikumba.</p>
+        
+        <p><strong>42. Jenis-jenis tembang macapat:</strong><br>
+        1. Maskumambang, 2. Mijil, 3. Sinom, 4. Kinanthi, 5. Asmaradana, 6. Gambuh, 7. Dhandhanggula, 8. Durma, 9. Pangkur, 10. Megatruh, 11. Pocung.</p>
+        
+        <p><strong>43. Paugeran tembang Dhandhanggula:</strong><br>
+        • Guru gatra: 10.<br>• Guru wilangan: 10, 10, 8, 7, 9, 7, 6, 8, 12, 7.<br>• Guru lagu: i, a, e, u, i, a, u, a, i, a.</p>
+        
+        <p><strong>44. Unsur intrinsik sandiwara berdasarkan dialog:</strong><br>
+        1. Tema: pokok masalah.<br>2. Alur: rangkaian peristiwa.<br>3. Tokoh: pelaku cerita.<br>4. Penokohan: sifat tokoh.<br>5. Latar: tempat, waktu, suasana.<br>6. Dialog: percakapan.<br>7. Amanat: pesan pengarang.<br>
+        <em>Cara menjawab: perhatikan siapa bicara, apa yang dibicarakan, sifat tokoh, dan di mana/kapan peristiwa terjadi.</em></p>
+      </div>
+    </details>
+    
+    <details class="fade-in-up">
+      <summary>E. Catatan Penting</summary>
+      <div class="content-body">
+        <ul>
+          <li>Nomor 3, 13, 15, dan 44 perlu disesuaikan dengan teks atau dialog yang diberikan saat ujian.</li>
+          <li>Cerita pewayangan terkadang memiliki perbedaan nama ajian dan tempat tinggal ant versi. Jadi, utamakan istilah yang diajarkan guru.</li>
+          <li>Nomor 10 membedakan jumlah pupuh seluruh Serat Wulangreh dengan jumlah bait pupuh Dhandhanggula.</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</div>
+
+<script>
+/* ================= LOGIKA TRANSISI ================= */
+const loadingScreen = document.getElementById('loading-screen');
+const menuScreen = document.getElementById('menu-screen');
+const livePhotoScreen = document.getElementById('live-photo-screen');
+const contentScreen = document.getElementById('content-screen');
+const ipsContent = document.getElementById('ips-content');
+const jawaContent = document.getElementById('jawa-content');
+
+// 1. Loading Screen (2 Detik)
+window.addEventListener('DOMContentLoaded', () => {
+  setTimeout(() => {
+    loadingScreen.classList.remove('active');
+    menuScreen.classList.add('active');
+  }, 2000);
+});
+
+// 2. Klik Menu -> Live Photo (3 Detik) -> Tampilkan Materi
+function playLivePhoto(type) {
+  menuScreen.classList.remove('active');
+  livePhotoScreen.classList.add('active');
+
+  setTimeout(() => {
+    livePhotoScreen.classList.remove('active');
+    contentScreen.classList.add('active');
+    
+    // Sembunyikan semua konten dulu
+    ipsContent.style.display = 'none';
+    jawaContent.style.display = 'none';
+
+    // Tampilkan konten yang dipilih
+    if (type === 'ips') {
+      ipsContent.style.display = 'block';
+    } else if (type === 'jawa') {
+      jawaContent.style.display = 'block';
+    }
+
+    // Scroll ke atas
+    window.scrollTo(0, 0);
+
+  }, 3000); // 3000 ms = 3 detik
+}
+
+// 3. Tombol Kembali ke Menu
+function backToMenu() {
+  contentScreen.classList.remove('active');
+  menuScreen.classList.add('active');
+  
+  // Reset accordion terbuka
+  document.querySelectorAll('details').forEach(d => {
+    if(d.querySelector('summary').innerText.includes('A.')) {
+      d.setAttribute('open', ''); // Buka yang bagian A aja
+    } else {
+      d.removeAttribute('open');
+    }
+  });
+}
+</script>
+</body>
+</html>
